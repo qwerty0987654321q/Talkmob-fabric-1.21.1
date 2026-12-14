@@ -3,9 +3,9 @@ plugins {
     id 'maven-publish'
 }
 
-version = project.mod_version
-group = project.maven_group
-base { archivesName = project.archives_base_name }
+version = '1.0.0'
+group = 'dev.talkmobs'
+base { archivesName = 'talkmobs' }
 
 repositories {
     maven { url = 'https://maven.maxhenkel.de/repository/public' }
@@ -13,17 +13,28 @@ repositories {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    minecraft "com.mojang:minecraft:1.21.1"
+    mappings "net.fabricmc:yarn:1.21.1+build.3:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.16.9"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.115.0+1.21.1"
 
-    // API Simple Voice Chat (только для компиляции, сам мод ставится отдельно)
-    compileOnly "de.maxhenkel.voicechat:voicechat-api:${project.voicechat_api_version}"
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:2.5.0"
 
-    // Распознавание речи (офлайн), вшивается в jar. JNA уже есть в Minecraft.
     implementation("com.alphacephei:vosk:0.3.45") { transitive = false }
     include("com.alphacephei:vosk:0.3.45") { transitive = false }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir '.'
+            include '*.java'
+        }
+        resources {
+            srcDir '.'
+            include 'fabric.mod.json', 'talkmobs.mixins.json'
+        }
+    }
 }
 
 processResources {
