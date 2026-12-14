@@ -43,7 +43,7 @@ public final class TalkHandler {
         // Теперь слушают ВСЕ мобы (кроме чёрного списка)
         List<MobEntity> mobs = world.getEntitiesByClass(MobEntity.class, box, MobEntity::isAlive);
 
-        int agreed = 0, refused = 0, confused = 0;
+        int agreed = 0, refused = 0, confused = 0, replies = 0;
         for (MobEntity mob : mobs) {
             String id = Registries.ENTITY_TYPE.getId(mob.getType()).toString();
             if (cfg.blacklist.contains(id)) continue;
@@ -69,15 +69,18 @@ public final class TalkHandler {
             if (mob.getRandom().nextDouble() < chance) {
                 AllyManager.makeAlly(mob, player);
                 world.spawnParticles(ParticleTypes.HEART, x, y, z, 7, 0.3, 0.3, 0.3, 0.02);
+                if (replies < cfg.maxReplies && reply(player, mob, cfg.agreeReplies)) replies++;
                 agreed++;
             } else if (canFight) {
                 // не уговорил — нападает
                 if (mob.canTarget(player)) mob.setTarget(player);
                 world.spawnParticles(ParticleTypes.ANGRY_VILLAGER, x, y, z, 5, 0.3, 0.3, 0.3, 0.02);
+                if (replies < cfg.maxReplies && reply(player, mob, cfg.refuseReplies)) replies++;
                 refused++;
             } else {
                 // мирный моб просто не понял
                 world.spawnParticles(ParticleTypes.SMOKE, x, y, z, 5, 0.2, 0.2, 0.2, 0.01);
+                if (replies < cfg.maxReplies && reply(player, mob, cfg.confusedReplies)) replies++;
                 confused++;
             }
         }
@@ -89,6 +92,15 @@ public final class TalkHandler {
                     + "  §c✘ Разозлились: " + refused
                     + "  §7? Не поняли: " + confused), true);
         }
+    }
+
+    /** Моб «говорит» в чат: <Имя моба> фраза */
+    private static boolean reply(ServerPlayerEntity player, MobEntity mob, List<String> phrases) {
+        TalkConfig cfg = TalkMobs.CONFIG;
+        if (!cfg.mobReplies || phrases == null || phrases.isEmpty()) return false;
+        String phrase = phrases.get(mob.getRandom().nextInt(phrases.size()));
+        player.sendMessage(Text.literal("<").append(mob.getName()).append(Text.literal("> " + phrase)), false);
+        return true;
     }
 
     private static int count(String text, List<String> words) {

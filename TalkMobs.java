@@ -6,6 +6,8 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.text.Text;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -49,6 +51,12 @@ public class TalkMobs implements ModInitializer {
                                     TalkHandler.handleSpeech(p, StringArgumentType.getString(ctx, "text"), false);
                                     return 1;
                                 }))));
+
+        // Сообщение при входе в мир
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            String msg = CONFIG.joinMessage;
+            if (msg != null && !msg.isEmpty()) handler.getPlayer().sendMessage(Text.literal(msg), false);
+        });
 
         // Общение через обычный чат
         ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {
