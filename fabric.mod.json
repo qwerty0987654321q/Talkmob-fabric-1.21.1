@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "talkmobs",
+  "version": "${version}",
+  "name": "Talk to Mobs",
+  "description": "Говори голосом (Simple Voice Chat) с враждебными мобами и уговаривай их стать союзниками. Не уговорил — нападут.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.talkmobs.TalkMobs"],
+    "voicechat": ["dev.talkmobs.voice.TalkVoicePlugin"]
+  },
+  "mixins": ["talkmobs.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "voicechat": "*"
+  }
+}

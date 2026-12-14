@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.talkmobs.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MobEntityAccessor", "MobEntityMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
