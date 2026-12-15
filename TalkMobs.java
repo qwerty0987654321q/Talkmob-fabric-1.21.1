@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.text.Text;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.command.CommandManager;
@@ -51,6 +52,9 @@ public class TalkMobs implements ModInitializer {
                                     TalkHandler.handleSpeech(p, StringArgumentType.getString(ctx, "text"), false);
                                     return 1;
                                 }))));
+
+        // Мобы поблизости иногда сами что-то говорят
+        ServerTickEvents.END_SERVER_TICK.register(AmbientChatter::tick);
 
         // Сообщение при входе в мир
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {

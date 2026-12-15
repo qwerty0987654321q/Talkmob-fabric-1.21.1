@@ -1,6 +1,7 @@
 package dev.talkmobs.mixin;
 
 import dev.talkmobs.ai.AllyManager;
+import dev.talkmobs.ai.FearManager;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.mob.MobEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,6 +16,6 @@ public abstract class MobEntityMixin {
     private void talkmobs$noFriendlyFire(LivingEntity target, CallbackInfo ci) {
         if (target == null) return;
         MobEntity self = (MobEntity) (Object) this;
-        if (AllyManager.areFriends(self, target)) ci.cancel();
+        if (AllyManager.areFriends(self, target) || FearManager.isScaredOf(self, target)) ci.cancel();
     }
 }

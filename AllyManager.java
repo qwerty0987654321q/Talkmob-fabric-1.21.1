@@ -48,5 +48,6 @@ public final class AllyManager {
         MobEntityAccessor acc = (MobEntityAccessor) mob;
         acc.talkmobs$getGoalSelector().add(2, new AllyFollowGoal(mob));
         acc.talkmobs$getTargetSelector().add(1, new AllyTargetGoal(mob));
+        acc.talkmobs$getGoalSelector().add(6, new AllyChatGoal(mob));
     }
 }
